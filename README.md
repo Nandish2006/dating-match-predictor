@@ -1,4 +1,4 @@
-# Spark AI — Dating Match Predictor
+# Spark AI - Dating Match Predictor
 
 A machine learning web app that predicts dating match outcomes based on user profile and behavioural data. Built as part of an AI/Backend Engineer evaluation assignment.
 
