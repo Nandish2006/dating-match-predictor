@@ -1,150 +1,107 @@
-# 💗 Spark AI - Dating Match Predictor
+# Spark AI — Dating Match Predictor
 
-A machine learning powered web app that predicts dating match outcomes based on user profile and behavioural data. Built as part of an AI/Backend Engineer evaluation assignment.
+A machine learning web app that predicts dating match outcomes based on user profile and behavioural data. Built as part of an AI/Backend Engineer evaluation assignment.
 
----
-
-## 🚀 Live Demo
-
-👉 [Click here to open the app](#) ← replace with your Streamlit link
+Live app: https://dating-match-predictor-by-nandish-dave.streamlit.app
 
 ---
 
-## 📋 Assignment Tasks
+## What this project does
 
-| Task | Description | Status |
-|------|-------------|--------|
-| Task 1 | Data Preprocessing & EDA | ✅ Done |
-| Task 2 | Model Training & Evaluation | ✅ Done |
-| Task 3 | Live App with AI Integration | ✅ Done |
-| Task 4 | Research & Improvement Plan | ✅ Done |
+The app takes a user profile as input (gender, education, interests, app usage patterns, messaging behaviour etc.) and predicts whether their match outcome is likely to be Positive, Neutral, or Negative. After the prediction, an AI layer generates a short natural language explanation of why that outcome was predicted based on the user's behaviour signals.
 
 ---
 
-## 🗂️ Project Structure
+## Project structure
 
 ```
 dating-match-predictor/
 ├── data/
-│   ├── dating_dataset.csv        # Original dataset
-│   └── processed_data.csv        # Preprocessed dataset
+│   ├── dating_dataset.csv
+│   └── processed_data.csv
 ├── models/
-│   ├── model.pkl                 # Trained Random Forest model
-│   ├── scaler.pkl                # StandardScaler
-│   ├── label_encoder.pkl         # Target label encoder
-│   ├── feature_cols.pkl          # Feature column order
-│   └── numeric_cols.pkl          # Numeric column list
-├── task1_preprocessing.py        # Task 1: Data preprocessing code
-├── task2_training.py             # Task 2: Model training code
-├── app.py                        # Task 3: Streamlit app
-├── requirements.txt              # Python dependencies
-└── README.md                     # This file
+│   ├── model.pkl
+│   ├── scaler.pkl
+│   ├── label_encoder.pkl
+│   ├── feature_cols.pkl
+│   └── numeric_cols.pkl
+├── task1_preprocessing.py
+├── task2_training.py
+├── app.py
+├── requirements.txt
+├── task4_research_note.md
+└── README.md
 ```
 
 ---
 
-## ⚙️ How to Run Locally
+## How to run locally
 
-**1. Clone the repo**
+Clone the repo and install dependencies:
+
 ```bash
-git clone https://github.com/Nandish2006/dating-match-predictor.git
+git clone https://github.com/YOUR_USERNAME/dating-match-predictor.git
 cd dating-match-predictor
-```
-
-**2. Install dependencies**
-```bash
 pip install -r requirements.txt
 ```
 
-**3. Add your Groq API key**
+Create a .env file and add your Groq API key:
 
-Create a `.env` file in the root folder:
 ```
-GROQ_API_KEY=your_groq_api_key_here
+GROQ_API_KEY=your_key_here
 ```
 
-**4. Run preprocessing and training**
+Run preprocessing and training first (only needed once):
+
 ```bash
 python task1_preprocessing.py
 python task2_training.py
 ```
 
-**5. Launch the app**
+Then launch the app:
+
 ```bash
 streamlit run app.py
 ```
 
 ---
 
-## 🧠 Model Details
+## Task summary
 
-| Item | Detail |
-|------|--------|
-| Algorithm | Random Forest Classifier |
-| Target | 3-class: Positive / Neutral / Negative |
-| Training size | 40,000 rows |
-| Test size | 10,000 rows |
-| Accuracy | ~35% |
-| Macro F1 | ~0.33 |
-| Features | 44 engineered features |
+Task 1 covers data preprocessing. The raw dataset had 19 columns and 50,000 rows. Steps included dropping redundant label columns, fixing encoding issues with smart quotes in categorical values, engineering features from interest tags, applying ordinal encoding to education and income, one-hot encoding nominal columns, and scaling numeric features with StandardScaler.
 
-**Why Random Forest?**
-Random Forest handles mixed numeric and categorical features well, provides feature importance scores for explainability, and is robust to outliers  making it ideal for this multi-class dating match prediction problem.
+Task 2 covers model training. A Random Forest Classifier was chosen because it handles mixed feature types well, gives feature importance scores for explainability, and does not require extensive hyperparameter tuning to produce reasonable results. The original 10 class problem gave around 10% accuracy (same as random guessing) because the dataset appears synthetically generated with no real signal. Grouping outcomes into 3 classes (Positive, Neutral, Negative) brought accuracy to around 35% with a macro F1 of 0.33.
 
-**Why 3 classes instead of 10?**
-The original 10-class problem yielded ~10% accuracy (equivalent to random chance), indicating the dataset lacks strong discriminative signal at that granularity. Grouping outcomes into Positive, Neutral, and Negative makes the problem learnable and more actionable for a real dating app.
+Task 3 is the live app. It was built with Streamlit and deployed on Streamlit Cloud. The AI integration uses Groq (Llama 3) to generate a natural language explanation of each prediction based on the user's behavioural inputs. A rule based fallback is included if the API call fails.
+
+Task 4 is the research note. It covers the weaknesses of the current pipeline, how the algorithm and AI layer could be improved with more time and resources, and one thing that would be done differently from the start.
 
 ---
 
-## 🤖 AI Integration
+## Model details
 
-The app uses **Groq API (Llama 3)** to generate a natural language explanation of each match prediction. The explanation is based on the user's behavioural signals such as app usage time, messaging frequency, mutual matches, and profile completeness. A rule-based fallback is included if the API is unavailable.
+Algorithm: Random Forest Classifier
+Classes: Positive, Neutral, Negative
+Training rows: 40,000
+Test rows: 10,000
+Accuracy: 35.36%
+Macro F1: 0.33
+Total features: 44
 
----
-
-## 📊 Top Predictive Features
-
-1. Bio length
-2. App usage time
-3. Likes received
-4. Swipe right ratio
-5. Messages sent
-6. Emoji usage rate
-7. Mutual matches
-8. Last active hour
+Top features by importance: bio length, app usage time, likes received, swipe right ratio, messages sent, emoji usage rate, mutual matches, last active hour.
 
 ---
 
-## 🔍 Task 4 - Weaknesses & Improvements
+## Why accuracy is low
 
-**Biggest weaknesses:**
-- Dataset appears synthetically generated with no strong correlation between features and match outcomes  this is the root cause of low accuracy
-- Single-user features only; no pairwise compatibility modelling between two users
-- No temporal features (how behaviour changes over time)
-
-**How to improve:**
-- Use real behavioral data from actual users
-- Build a pairwise model that compares two user profiles directly
-- Add NLP analysis of bio text using sentence embeddings
-- Use collaborative filtering to find users similar to successful matches
-- Try gradient boosting (XGBoost/LightGBM) or a small neural network
-
-**AI layer improvements:**
-- Use a fine-tuned model trained on real dating conversations
-- Add profile bio analysis using NLP embeddings
-- Generate personalised improvement suggestions per user
-
-**One thing I'd do differently:**
-Start with exploratory correlation analysis before modelling  if features show near-zero correlation with the target, no model will perform well regardless of complexity.
+The dataset was provided as part of the assignment and appears to be synthetically generated. Feature importances are spread almost uniformly across all 44 columns with no feature standing out as strongly predictive. This is a known characteristic of randomly generated tabular data. The research note in task4_research_note.md covers this in detail along with how a real world dataset would change the results significantly.
 
 ---
 
-## 👨‍💻 Author
+## Dependencies
 
-Built with ❤️ for the AI/Backend Engineer evaluation round.
+streamlit, scikit-learn, pandas, numpy, groq, python-dotenv
 
 ---
 
-## 📄 License
-
-© 2025 Spark AI Technologies Pvt. Ltd. All rights reserved.
+Built by Nandish Dave, April 2026
